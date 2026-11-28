@@ -59,5 +59,3 @@ def delete_movie(movies):
             movies.remove(movie)
             print("Фильм удалён.")
             return
-
-    print("Фильм с таким ID не найден.")
