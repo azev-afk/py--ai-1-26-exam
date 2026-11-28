@@ -69,3 +69,16 @@ def add_booking(bookings, sessions, halls):
 
     bookings.append(new_booking)
     print("Место успешно забронировано!")
+def show_bookings(bookings, sessions):
+    if len(bookings) == 0:
+        print("Бронирований пока нет.")
+        return
+
+    print("Список бронирований:")
+    for booking in bookings:
+        session_info = "Неизвестный сеанс"
+        for session in sessions:
+            if session["id"] == booking["session_id"]:
+                session_info = session["date"] + " в " + session["time"]
+
+        print("ID:", booking["id"], "| Клиент:", booking["customer_name"], "| Сеанс:", session_info, "| Ряд:", booking["row"], "| Место:", booking["seat"])
