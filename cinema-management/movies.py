@@ -1,59 +1,63 @@
 def add_movie(movies):
-    name = input("Название фильма: ")
-    duration = int(input("Длительность в минутах: "))
-    major_genre = input("Жанр фильма: ")
+    name = input("Название фильма: ").strip()
+    if name == "":
+        print("Ошибка: название фильма не может быть пустым.")
+        return
 
-    return {
-        "id": max([movie["id"] for movie in movies]) + 1 if movies else 1,
+    duration = input("Длительность в минутах: ")
+    if not duration.isdigit():
+        print("Ошибка: длительность должна быть числом.")
+        return
+    duration = int(duration)
+    if duration <= 0:
+        print("Ошибка: длительность должна быть больше нуля.")
+        return
+
+    major_genre = input("Жанр фильма: ").strip()
+    if major_genre == "":
+        print("Ошибка: жанр не может быть пустым.")
+        return
+
+    new_id = len(movies) + 1
+    if len(movies) > 0:
+        new_id = movies[-1]["id"] + 1
+
+    new_movie = {
+        "id": new_id,
         "title": name,
         "duration": duration,
         "genre": major_genre
     }
 
+    movies.append(new_movie)
+    print("Фильм успешно добавлен!")
+
 
 def show_movies(movies):
-    if not movies:
-        print("Фильмов пока нет")
+    if len(movies) == 0:
+        print("Фильмов пока нет.")
         return
 
+    print("Список фильмов:")
     for movie in movies:
-        print(movie)
+        print("ID:", movie["id"], "| Название:", movie["title"], "| Жанр:", movie["genre"], "| Длительность:", movie["duration"], "мин")
 
 
 def delete_movie(movies):
-    movie_id = int(input("ID фильма для удаления: "))
+    if len(movies) == 0:
+        print("Фильмов пока нет.")
+        return
+
+    movie_id = input("ID фильма для удаления: ")
+    if not movie_id.isdigit():
+        print("Ошибка: ID должен быть числом.")
+        return
+    movie_id = int(movie_id)
 
     for movie in movies:
         if movie["id"] == movie_id:
             movies.remove(movie)
-            print("Фильм удалён")
+            print("Фильм удалён.")
             return
 
-    print("Фильм не найден")
-
-
-movies = []
-
-while True:
-    print("\n1. Добавить фильм")
-    print("2. Показать фильмы")
-    print("3. Удалить фильм")
-    print("0. Выход")
-
-    choice = input("Выбери действие: ")
-
-    if choice == "1":
-        movie = add_movie(movies)
-        movies.append(movie)
-
-    elif choice == "2":
-        show_movies(movies)
-
-    elif choice == "3":
-        delete_movie(movies)
-
-    elif choice == "0":
-        break
-
-    else:
-        print("Неверный выбор")
+    print("Фильм с таким ID не найден.")
