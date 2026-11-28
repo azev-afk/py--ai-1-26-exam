@@ -45,15 +45,16 @@ def add_session(sessions, movies, halls):
         print("Зал с таким ID не найден.")
         return
 
-    date = input("Введите дату (ГГГГ-ММ-ДД): ")
+        date = input("Введите дату (ГГГГ-ММ-ДД): ").strip()
     if date == "":
         print("Ошибка: дата не может быть пустой.")
         return
 
-    time = input("Введите время (ЧЧ:ММ): ")
+    time = input("Введите время (ЧЧ:ММ): ").strip()
     if time == "":
         print("Ошибка: время не может быть пустым.")
         return
+
 
     new_session = {
         "id": len(sessions) + 1,
